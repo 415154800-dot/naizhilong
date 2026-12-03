@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NAIZHILONG ($GD) | 奶志龙 - BSC 生态双子星 • 交易即反哺</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Orbitron:wght@600;800;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans SC"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            display: ['"Orbitron"', '"Noto Sans SC"', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#050706',
+            panel: '#0B0F0D',
+            gold: '#F5C443',
+            goldbright: '#FFE599',
+            emerald: '#22C55E',
+            neon: '#4ADE80',
+          },
+          backgroundImage: {
+            'gold-metallic': 'linear-gradient(135deg, #FFF0B8 0%, #F5C443 48%, #B87D0E 100%)',
+            'dual-glow': 'linear-gradient(135deg, #FFE285 0%, #4ADE80 100%)',
+            'card-surface': 'linear-gradient(180deg, rgba(20, 27, 23, 0.85) 0%, rgba(10, 14, 12, 0.95) 100%)',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * {
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    body {
+      background-color: #050706;
+      color: #F8FAFC;
+      background-image: 
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(245, 196, 67, 0.14), transparent),
+        radial-gradient(circle at 85% 40%, rgba(74, 222, 128, 0.08), transparent 45%),
+        radial-gradient(circle at 15% 75%, rgba(245, 196, 67, 0.07), transparent 45%),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+    }
+    .luxury-card {
+      background: linear-gradient(180deg, rgba(19, 26, 22, 0.82) 0%, rgba(9, 13, 11, 0.96) 100%);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(245, 196, 67, 0.22);
+      box-shadow: 0 20px 50px -15px rgba(0, 0, 0, 0.9), inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+    .luxury-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(74, 222, 128, 0.55);
+      box-shadow: 0 25px 60px -15px rgba(34, 197, 94, 0.2), inset 0 1px 0 0 rgba(255, 229, 153, 0.2);
+    }
+    .text-gold-foil {
+      background: linear-gradient(135deg, #FFF5CC 0%, #F5C443 50%, #C6860A 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .text-neon-foil {
+      background: linear-gradient(90deg, #FFE599 0%, #4ADE80 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hd-frame {
+      position: relative;
+      border-radius: 1.5rem;
+      padding: 2px;
+      background: linear-gradient(135deg, rgba(255, 229, 153, 0.65), rgba(74, 222, 128, 0.45), rgba(245, 196, 67, 0.2));
+      box-shadow: 0 25px 70px -15px rgba(0, 0, 0, 0.95), 0 0 40px -10px rgba(245, 196, 67, 0.22);
+    }
+    .hd-frame-inner {
+      border-radius: calc(1.5rem - 2px);
+      overflow: hidden;
+      background: #080B09;
+    }
+    .hd-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+      image-rendering: -webkit-optimize-contrast;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .hd-frame:hover .hd-img {
+      transform: scale(1.025);
+    }
+    .cta-glow {
+      box-shadow: 0 0 25px rgba(245, 196, 67, 0.38);
+    }
+    .cta-glow:hover {
+      box-shadow: 0 0 35px rgba(74, 222, 128, 0.6);
+    }
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 28s linear infinite;
+    }
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+    @keyframes subtleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+    .animate-hero {
+      animation: subtleFloat 5s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="selection:bg-gold selection:text-black">
+
+  <!-- 顶部通栏毛玻璃导航 -->
+  <header class="sticky top-0 z-50 border-b border-white/10 bg-obsidian/80 backdrop-blur-xl">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+      <!-- 品牌标识 -->
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-full bg-gold-metallic p-[2px] shadow-lg overflow-hidden">
+          <img src="./hero.jpg" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" alt="$GD" class="w-full h-full object-cover object-right rounded-full" />
+          <div style="display:none;" class="w-full h-full rounded-full bg-obsidian items-center justify-center font-display font-black text-gold text-xs">
+            $GD
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="font-display font-black text-lg sm:text-xl tracking-wider text-white group-hover:text-gold transition">NAIZHILONG</span>
+          <span class="px-2 py-0.5 rounded-md text-[11px] font-display font-bold bg-emerald/15 text-neon border border-emerald/30">BSC</span>
+        </div>
+      </a>
+
+      <!-- 导航菜单 -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-300">
+        <a href="#origin" class="hover:text-gold transition">双王起源</a>
+        <a href="#flywheel" class="hover:text-gold transition">赋能飞轮</a>
+        <a href="#tokenomics" class="hover:text-gold transition">代币经济</a>
+        <a href="#howtobuy" class="hover:text-gold transition">参与指南</a>
+        <a href="#roadmap" class="hover:text-gold transition">战略路线</a>
+      </nav>
+
+      <!-- 右侧生态入口 -->
+      <div class="flex items-center gap-3">
+        <a href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="Twitter"
+           class="w-9 h-9 rounded-full border border-white/15 bg-white/5 hover:border-gold/60 hover:text-gold flex items-center justify-center text-gray-300 transition">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        </a>
+        <a href="https://t.me" target="_blank" rel="noopener noreferrer" aria-label="Telegram"
+           class="w-9 h-9 rounded-full border border-white/15 bg-white/5 hover:border-neon/60 hover:text-neon flex items-center justify-center text-gray-300 transition">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+        </a>
+        <a href="https://flap.sh" target="_blank" rel="noopener noreferrer"
+           class="bg-dual-glow text-black font-black text-xs sm:text-sm px-5 py-2.5 rounded-full cta-glow transition transform active:scale-95">
+          FLAP.SH 发射台
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 1. 首屏英雄区 Hero Section -->
+  <section class="relative pt-12 pb-16 sm:pt-16 sm:pb-24 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- 左侧文案与状态栏 -->
+        <div class="lg:col-span-6 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-gold/35 bg-gold/10 text-goldbright text-xs sm:text-sm font-bold mb-6 shadow-sm">
+            <span class="w-2 h-2 rounded-full bg-neon animate-ping"></span>
+            <span>BSC 生态双子星 • FLAP.SH 链上直发</span>
+          </div>
+
+          <h1 class="text-4xl sm:text-6xl lg:text-[62px] font-black tracking-tight leading-[1.12] mb-5">
+            <span class="text-white block">双王合体</span>
+            <span class="text-neon-foil block mt-1">交易即反哺</span>
+          </h1>
+
+          <p class="text-gray-300 text-base sm:text-lg leading-relaxed max-w-xl mx-auto lg:mx-0 mb-8 font-normal">
+            承袭正牌奶蛙（<span class="text-neon font-bold">MILKFROG</span>）顶级共识，黄金奶瓶战神奶志龙（<span class="text-gold font-bold">$GD</span>）硬核护航。买卖双向 <span class="text-white font-bold">4%</span> 极简税率，智能合约自动扫货正牌奶蛙并 <span class="text-neon font-bold">24H 现货空投</span> 持币人！
+          </p>
+
+          <!-- 即将发射状态条（已按要求移除假合约地址） -->
+          <div class="max-w-xl mx-auto lg:mx-0 mb-8">
+            <div class="relative rounded-2xl p-[1px] bg-gradient-to-r from-gold/60 via-neon/60 to-gold/60">
+              <div class="rounded-2xl bg-panel/95 px-5 py-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <span class="relative flex h-3 w-3 shrink-0">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-neon opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-3 w-3 bg-neon"></span>
+                  </span>
+                  <div class="text-left">
+                    <div class="text-xs text-gray-400">CA 合约状态（零预留 • 权限写死）</div>
+                    <div class="text-sm sm:text-base font-black text-gold-foil tracking-wide">
+                      即将于 FLAP.SH 公开池正式发射 • 敬请期待
+                    </div>
+                  </div>
+                </div>
+                <span class="shrink-0 px-3 py-1 rounded-lg bg-emerald/15 border border-emerald/30 text-neon font-display font-bold text-xs">
+                  COMING SOON
+                </span>
+              </div>
+            </div>
+            <div class="mt-2.5 flex flex-wrap items-center justify-center lg:justify-start gap-2 text-xs text-gray-400 px-1">
+              <span>分红唯一标的：</span>
+              <span class="px-2 py-0.5 rounded bg-white/5 border border-white/10 text-neon font-semibold">正牌奶蛙 MILKFROG (0xa184...7777)</span>
+            </div>
+          </div>
+
+          <!-- 核心入口矩阵 -->
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3">
+            <a href="https://flap.sh" target="_blank" rel="noopener noreferrer"
+               class="px-6 py-3 rounded-xl bg-gold-metallic text-black font-black text-sm hover:opacity-95 transition shadow-lg">
+              前往 FLAP.SH 发射台
+            </a>
+            <a href="https://pancakeswap.finance/" target="_blank" rel="noopener noreferrer"
+               class="px-5 py-3 rounded-xl bg-panel border border-emerald/45 text-neon font-bold text-sm hover:bg-emerald/10 transition">
+              PancakeSwap
+            </a>
+            <a href="https://ave.ai" target="_blank" rel="noopener noreferrer"
+               class="px-4 py-3 rounded-xl bg-panel border border-white/15 text-gray-200 font-bold text-sm hover:border-gold/50 transition">
+              Ave.ai 看线
+            </a>
+            <a href="https://gmgn.ai" target="_blank" rel="noopener noreferrer"
+               class="px-4 py-3 rounded-xl bg-panel border border-white/15 text-gray-200 font-bold text-sm hover:border-gold/50 transition">
+              GMGN
+            </a>
+          </div>
+        </div>
+
+        <!-- 右侧超高清双王合体主图（hero.jpg） -->
+        <div class="lg:col-span-6">
+          <div class="hd-frame animate-hero">
+            <div class="hd-frame-inner relative">
+              <img src="./hero.jpg"
+                   onerror="this.style.display='none'; document.getElementById('hero-placeholder').style.display='flex';"
+                   alt="奶蛙 × 奶志龙 ($GD) 双王合体"
+                   class="hd-img aspect-video" />
+              
+              <!-- 未放入 hero.jpg 时的内置高端预览占位 -->
+              <div id="hero-placeholder" style="display:none;" class="aspect-video w-full p-8 flex-col items-center justify-center text-center bg-gradient-to-br from-[#121914] via-[#070A08] to-[#1D1708]">
+                <div class="w-16 h-16 rounded-2xl bg-gold-metallic flex items-center justify-center text-black font-display font-black text-2xl shadow-xl mb-4">
+                  $GD
+                </div>
+                <div class="text-gold-foil font-black text-xl mb-1">双王合体 • 曜石黑金主视觉</div>
+                <p class="text-xs text-gray-400 max-w-xs">将定稿的双王黑金底座主图保存为 <span class="text-gold font-mono">hero.jpg</span> 放入同级目录即可呈现超高清原画</p>
+              </div>
+
+              <!-- 底部悬浮数据毛玻璃条 -->
+              <div class="grid grid-cols-3 divide-x divide-white/10 bg-obsidian/90 backdrop-blur-md border-t border-white/10 py-3.5 px-2 text-center">
+                <div>
+                  <div class="font-display font-black text-base sm:text-lg text-white">4%</div>
+                  <div class="text-[11px] text-gray-400">买卖双向统一税</div>
+                </div>
+                <div>
+                  <div class="font-display font-black text-base sm:text-lg text-neon">3%</div>
+                  <div class="text-[11px] text-gray-400">自动扫货正牌奶蛙</div>
+                </div>
+                <div>
+                  <div class="font-display font-black text-base sm:text-lg text-gold">24H</div>
+                  <div class="text-[11px] text-gray-400">现货自动空投持币人</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 无缝滚动数据条 Marquee -->
+  <div class="border-y border-gold/20 bg-panel/90 py-3.5 overflow-hidden select-none">
+    <div class="marquee-track flex items-center gap-10 text-xs sm:text-sm font-display font-bold tracking-wider">
+      <span class="text-gold">★ NAIZHILONG ($GD)</span>
+      <span class="text-gray-400">•</span>
+      <span class="text-neon">MILKFROG × $GD 生态双子星</span>
+      <span class="text-gray-400">•</span>
+      <span class="text-white">FLAP.SH 公开池链上直发</span>
+      <span class="text-gray-400">•</span>
+      <span class="text-gold">买卖双向 4% 极简税率</span>
+      <span class="text-gray-400">•</span>
+      <span class="text-neon">3% 自动购入奶蛙并 24H 空投</span>
+      <span class="text-gray-400">•</span>
+      <span class="text-white">零预留 • 权限写死 • 零质押随进随出</span>
+      <span class="text-gray-400">•</span>
+      <!-- 复制一组实现无缝循环 -->
+      <span class="text-gold">★ NAIZHILONG ($GD)</span>
+      <span class="text-gray-400">•</span>
+      <span class="text-neon">MILKFROG × $GD 生态双子星</span>
+      <span class="text-gray-400">•</span>
+      <span class="text-white">FLAP.SH 公开池链上直发</span>
+      <span class="text-gray-400">•</span>
+      <span class="text-gold">买卖双向 4% 极简税率</span>
+      <span class="text-gray-400">•</span>
+      <span class="text-neon">3% 自动购入奶蛙并 24H 空投</span>
+      <span class="text-gray-400">•</span>
+      <span class="text-white">零预留 • 权限写死 • 零质押随进随出</span>
+      <span class="text-gray-400">•</span>
+    </div>
+  </div>
+
+  <!-- 2. 双王起源与原班基因（左图右文） -->
+  <section id="origin" class="py-20 sm:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- 左侧插画：双王能量融合（origin.jpg） -->
+        <div class="lg:col-span-6 order-2 lg:order-1">
+          <div class="hd-frame">
+            <div class="hd-frame-inner">
+              <img src="./origin.jpg"
+                   onerror="this.style.display='none'; document.getElementById('origin-placeholder').style.display='flex';"
+                   alt="双王正统血脉 • 能量融合"
+                   class="hd-img aspect-video" />
+              <div id="origin-placeholder" style="display:none;" class="aspect-video w-full p-8 flex-col items-center justify-center text-center bg-gradient-to-br from-[#0F1A13] to-[#1A1508]">
+                <div class="text-neon font-black text-lg mb-1">双王结盟能量融合图</div>
+                <p class="text-xs text-gray-400">将第二张能量融合插画保存为 <span class="text-gold font-mono">origin.jpg</span> 放入同级目录即可显示</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 右侧品牌故事与团队底蕴 -->
+        <div class="lg:col-span-6 order-1 lg:order-2 space-y-6">
+          <div class="inline-block px-3.5 py-1 rounded-full text-xs font-black bg-gold/15 text-gold border border-gold/30">
+            ORIGIN & LEGACY • BSC 顶流基因
+          </div>
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black text-white leading-tight">
+            原班人马巅峰再聚<br/>
+            <span class="text-gold-foil">承袭 7777 财富基因</span>
+          </h2>
+          <p class="text-gray-300 text-base leading-relaxed">
+            由正牌奶蛙（MILKFROG）核心班底倾力打造，凝聚 BSC 顶级操盘共识与千万级市值推流实战经验。打破单币孤岛，用双子星结构实现社群、KOL 与链上买盘的强力共振。
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+            <div class="luxury-card rounded-2xl p-5">
+              <div class="text-neon font-black text-base mb-1">龙头开疆拓土</div>
+              <p class="text-xs text-gray-400 leading-relaxed">
+                正牌奶蛙稳坐共识天花板，负责冲锋破新高，为生态提供源源不断的品牌势能。
+              </p>
+            </div>
+            <div class="luxury-card rounded-2xl p-5">
+              <div class="text-gold font-black text-base mb-1">战神护航输血</div>
+              <p class="text-xs text-gray-400 leading-relaxed">
+                黄金奶瓶战神奶志龙（$GD）源源不断输送绿色买单，构建资金与流量的双闭环。
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 赋能飞轮与黑金金库机制（左文右图） -->
+  <section id="flywheel" class="py-20 sm:py-24 border-t border-white/5 bg-panel/40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- 左侧机制解析 -->
+        <div class="lg:col-span-6 space-y-6">
+          <div class="inline-block px-3.5 py-1 rounded-full text-xs font-black bg-emerald/15 text-neon border border-emerald/30">
+            PROTOCOL FLYWHEEL • 协议自动反哺
+          </div>
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black text-white leading-tight">
+            每一笔交易<br/>
+            <span class="text-neon-foil">都是给奶蛙的绿色买单</span>
+          </h2>
+          <p class="text-gray-300 text-base leading-relaxed">
+            写死在智能合约底层的自动造血引擎：无论市场买入还是卖出 $GD，协议金库都会自动在去中心化交易所购入正牌奶蛙现货，并按持仓权重全自动派发给每一位持币人。
+          </p>
+
+          <div class="space-y-3.5 pt-1">
+            <div class="flex items-start gap-3.5 p-4 rounded-2xl bg-obsidian/80 border border-white/10">
+              <div class="w-8 h-8 rounded-lg bg-emerald/20 text-neon font-display font-black flex items-center justify-center shrink-0 mt-0.5">01</div>
+              <div>
+                <h4 class="text-white font-bold text-sm sm:text-base">零质押 • 零锁仓 • 随进随出</h4>
+                <p class="text-xs sm:text-sm text-gray-400 mt-0.5">无需任何复杂交互，只要钱包持有 $GD 即可自动进入 24H 空投派发队列。</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3.5 p-4 rounded-2xl bg-obsidian/80 border border-white/10">
+              <div class="w-8 h-8 rounded-lg bg-gold/20 text-gold font-display font-black flex items-center justify-center shrink-0 mt-0.5">02</div>
+              <div>
+                <h4 class="text-white font-bold text-sm sm:text-base">链上公开透明 • 无人为干预</h4>
+                <p class="text-xs sm:text-sm text-gray-400 mt-0.5">所有税率分配与自动扫货均由智能合约自动执行，链上哈希实时可查。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 右侧插画：黑金金库泵血图（vault.jpg） -->
+        <div class="lg:col-span-6">
+          <div class="hd-frame">
+            <div class="hd-frame-inner">
+              <img src="./vault.jpg"
+                   onerror="this.style.display='none'; document.getElementById('vault-placeholder').style.display='flex';"
+                   alt="黄金奶瓶协议金库 • 自动派发"
+                   class="hd-img aspect-video" />
+              <div id="vault-placeholder" style="display:none;" class="aspect-video w-full p-8 flex-col items-center justify-center text-center bg-gradient-to-br from-[#16140C] to-[#080B09]">
+                <div class="text-gold-foil font-black text-lg mb-1">黑金奢华金库泵血插画</div>
+                <p class="text-xs text-gray-400">将黑金金库插画保存为 <span class="text-gold font-mono">vault.jpg</span> 放入同级目录即可显示</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 极简代币经济 Tokenomics -->
+  <section id="tokenomics" class="py-20 sm:py-24 border-t border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="text-xs font-display font-bold tracking-widest text-gold uppercase">FLAP.SH LAUNCH • TOKENOMICS</span>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black text-white mt-2">
+          4% 极简税率 • <span class="text-neon-foil">链上硬核分配</span>
+        </h2>
+        <p class="text-gray-400 text-sm sm:text-base mt-3">
+          买卖双向统一 4% 交易税，公开池纯净启动，零预留筹码
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+        <!-- 3% -->
+        <div class="luxury-card rounded-3xl p-8 text-center relative overflow-hidden">
+          <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-transparent via-neon to-transparent"></div>
+          <div class="font-display font-black text-6xl sm:text-7xl text-neon mb-4">3%</div>
+          <h3 class="text-xl font-black text-white mb-3">协议奖池自动购入奶蛙</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">
+            智能合约自动扫货正牌奶蛙（MILKFROG），按实时持仓权重 24 小时自动空投派发至持币人钱包。
+          </p>
+        </div>
+
+        <!-- 1% -->
+        <div class="luxury-card rounded-3xl p-8 text-center relative overflow-hidden">
+          <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-transparent via-gold to-transparent"></div>
+          <div class="font-display font-black text-6xl sm:text-7xl text-gold-foil mb-4">1%</div>
+          <h3 class="text-xl font-black text-white mb-3">专项流量与底池维护</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">
+            专项用于全网宣发、推特蓝 V 与 KOL 矩阵推流，以及流动性底池深度维护，筑牢价格防线。
+          </p>
+        </div>
+
+        <!-- FLAP.SH -->
+        <div class="luxury-card rounded-3xl p-8 text-center relative overflow-hidden flex flex-col justify-center">
+          <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-transparent via-white/50 to-transparent"></div>
+          <div class="font-display font-black text-3xl sm:text-4xl text-white mb-4 tracking-tight">FLAP.SH</div>
+          <h3 class="text-xl font-black text-gold-foil mb-3">公开池链上直发</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">
+            BSC 链上 FLAP.SH 公平启动，公开池开盘、零预留、无老鼠仓、合约权限彻底写死。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. 三步参与指南 How to Buy -->
+  <section id="howtobuy" class="py-20 sm:py-24 border-t border-white/5 bg-panel/40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="text-xs font-display font-bold tracking-widest text-neon uppercase">HOW TO JOIN</span>
+        <h2 class="text-3xl sm:text-4xl font-black text-white mt-2">
+          三步开启 • <span class="text-gold-foil">躺赚奶蛙分红</span>
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+        <div class="luxury-card rounded-3xl p-7">
+          <div class="w-12 h-12 rounded-2xl bg-gold/15 border border-gold/35 text-gold font-display font-black text-lg flex items-center justify-center mb-5">
+            STEP 1
+          </div>
+          <h3 class="text-lg font-black text-white mb-2">准备 BSC 链上钱包</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">
+            下载并创建币安 Web3 钱包、OKX Web3 钱包或 TokenPocket，向钱包内转入适量 BNB 作为购买资金与 Gas 费。
+          </p>
+        </div>
+
+        <div class="luxury-card rounded-3xl p-7">
+          <div class="w-12 h-12 rounded-2xl bg-emerald/15 border border-emerald/35 text-neon font-display font-black text-lg flex items-center justify-center mb-5">
+            STEP 2
+          </div>
+          <h3 class="text-lg font-black text-white mb-2">发射后前往 DEX 兑换</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">
+            待官方公布 $GD 正式合约后，打开 FLAP.SH 或 PancakeSwap，设置滑点为 5% 左右，使用 BNB 兑换 $GD。
+          </p>
+        </div>
+
+        <div class="luxury-card rounded-3xl p-7">
+          <div class="w-12 h-12 rounded-2xl bg-gold/15 border border-gold/35 text-gold font-display font-black text-lg flex items-center justify-center mb-5">
+            STEP 3
+          </div>
+          <h3 class="text-lg font-black text-white mb-2">钱包持有坐收 24H 空投</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">
+            无需任何质押操作，只需将 $GD 留在钱包中，智能合约每 24 小时自动将购入的正牌奶蛙空投到您的地址。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. 战略路线图 Roadmap -->
+  <section id="roadmap" class="py-20 sm:py-24 border-t border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="text-xs font-display font-bold tracking-widest text-gold uppercase">STRATEGIC ROADMAP</span>
+        <h2 class="text-3xl sm:text-4xl font-black text-white mt-2">
+          战略路线 • <span class="text-neon-foil">共铸双王神话</span>
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+        <div class="luxury-card rounded-3xl p-7">
+          <div class="text-xs font-display font-black text-neon mb-2">PHASE 01 • 链上启航</div>
+          <h3 class="text-xl font-black text-white mb-4">公开启动与共识集结</h3>
+          <ul class="space-y-3 text-sm text-gray-300">
+            <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-neon"></span>FLAP.SH 公开池正式发射上线</li>
+            <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-neon"></span>官网上线与全网社区宣发矩阵启动</li>
+            <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-neon"></span>核心种子社区与早期持币人集结</li>
+          </ul>
+        </div>
+
+        <div class="luxury-card rounded-3xl p-7 border-gold/40">
+          <div class="text-xs font-display font-black text-gold mb-2">PHASE 02 • 买盘飞轮</div>
+          <h3 class="text-xl font-black text-white mb-4">全网曝光与自动反哺</h3>
+          <ul class="space-y-3 text-sm text-gray-300">
+            <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-gold"></span>收录 Ave.ai、GMGN 等主流看线平台</li>
+            <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-gold"></span>3% 自动扫货奶蛙及 24H 空投全速运转</li>
+            <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-gold"></span>推特蓝 V 矩阵与百位 KOL 联合推流</li>
+          </ul>
+        </div>
+
+        <div class="luxury-card rounded-3xl p-7">
+          <div class="text-xs font-display font-black text-neon mb-2">PHASE 03 • 生态破圈</div>
+          <h3 class="text-xl font-black text-white mb-4">双币联动与市值冲刺</h3>
+          <ul class="space-y-3 text-sm text-gray-300">
+            <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-neon"></span>冲击更高市值里程碑与热门榜单霸屏</li>
+            <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-neon"></span>深化奶蛙 × 奶志龙双币生态联动玩法</li>
+            <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-neon"></span>打造 BSC 链标杆级分红型 Meme 传奇</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 底部栏 Footer -->
+  <footer class="border-t border-white/10 py-12 bg-obsidian">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-full bg-gold-metallic flex items-center justify-center font-display font-black text-black text-xs">
+          $GD
+        </div>
+        <div>
+          <div class="font-display font-black text-white text-sm">NAIZHILONG ($GD)</div>
+          <div class="text-xs text-gray-500">协议驱动增长，透明铸就共识</div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-6 text-sm text-gray-400">
+        <a href="https://x.com" target="_blank" rel="noopener noreferrer" class="hover:text-gold transition">Twitter (X)</a>
+        <a href="https://t.me" target="_blank" rel="noopener noreferrer" class="hover:text-neon transition">Telegram</a>
+        <a href="https://flap.sh" target="_blank" rel="noopener noreferrer" class="hover:text-gold transition">FLAP.SH</a>
+        <a href="https://ave.ai" target="_blank" rel="noopener noreferrer" class="hover:text-neon transition">Ave.ai</a>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8 pt-6 border-t border-white/5 text-center text-xs text-gray-600">
+      免责声明：$GD 为社区驱动型加密文化代币（Meme Coin），无任何内在价值承诺或财务回报保证，请根据自身风险承受能力理性参与。
+    </div>
+  </footer>
+
+</body>
+</html>
