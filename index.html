@@ -102,10 +102,9 @@
 </head>
 <body class="selection:bg-gold selection:text-black">
 
-  <!-- 极简高级感固定导航栏 -->
+  <!-- 极简固定导航栏 -->
   <header class="sticky top-0 z-50 border-b border-white/10 bg-obsidian/85 backdrop-blur-xl">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-2">
-      <!-- 左侧品牌标识 -->
       <a href="#" class="flex items-center gap-2.5 shrink-0">
         <div class="w-8 h-8 rounded-full bg-gold-foil p-[1.5px] overflow-hidden shrink-0">
           <img src="./hero.jpg" alt="$GD" class="w-full h-full object-cover object-right rounded-full" />
@@ -113,7 +112,6 @@
         <span class="font-display font-black text-base sm:text-lg tracking-wider text-white">NAIZHILONG</span>
       </a>
 
-      <!-- 桌面端导航菜单 -->
       <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slatebody">
         <a href="#origin" class="hover:text-gold transition" data-i18n="nav_origin">Origin</a>
         <a href="#flywheel" class="hover:text-gold transition" data-i18n="nav_flywheel">Flywheel</a>
@@ -122,7 +120,6 @@
         <a href="#roadmap" class="hover:text-gold transition" data-i18n="nav_roadmap">Roadmap</a>
       </nav>
 
-      <!-- 右侧语言切换与主按钮 -->
       <div class="flex items-center gap-2 shrink-0">
         <button id="lang-toggle" onclick="toggleLanguage()"
                 class="h-8 px-3 rounded-full border border-white/15 bg-white/5 hover:border-gold/50 text-xs font-sans font-bold text-gray-200 transition cursor-pointer whitespace-nowrap">
@@ -142,48 +139,45 @@
     </div>
   </header>
 
-  <!-- 1. 高清动态视频首屏（已优化清晰度并禁用画中画悬浮窗） -->
-  <section class="relative">
-    <div class="max-w-4xl mx-auto sm:px-6 sm:pt-8">
-      <div class="relative w-full aspect-video sm:rounded-3xl overflow-hidden bg-obsidian border-b sm:border border-gold/30 shadow-[0_25px_70px_-15px_rgba(0,0,0,0.95)]">
-        <video id="hero-video"
-               src="./hero.mp4"
-               poster="./hero.jpg"
-               autoplay
-               loop
-               muted
-               playsinline
-               webkit-playsinline
-               disablePictureInPicture
-               controlsList="nodownload nofullscreen noremoteplayback"
-               oncontextmenu="return false;"
-               onerror="this.style.display='none'; document.getElementById('hero-fallback-img').style.display='block';"
-               style="filter: contrast(1.06) saturate(1.08);"
-               class="w-full h-full object-cover block pointer-events-none select-none">
-        </video>
-        <img id="hero-fallback-img"
-             src="./hero.jpg"
-             style="display:none;"
-             alt="NAIZHILONG ($GD)"
-             class="w-full h-full object-cover block" />
+  <!-- 1. 收窄精致版动态视频首屏（居中圆角框 + 微信强制自动播放） -->
+  <section class="relative pt-5 pb-12 sm:pt-8 sm:pb-16">
+    <!-- 收窄视频视窗：手机端左右留边距(px-5)，电脑端收窄至 max-w-2xl(672px) -->
+    <div class="max-w-2xl mx-auto px-5 sm:px-6">
+      <div class="hd-frame">
+        <div class="hd-frame-inner relative aspect-video bg-obsidian">
+          <video id="hero-video"
+                 src="./hero.mp4"
+                 poster="./hero.jpg"
+                 autoplay
+                 loop
+                 muted
+                 playsinline
+                 webkit-playsinline="true"
+                 x5-playsinline="true"
+                 x5-video-player-type="h5"
+                 preload="auto"
+                 disablePictureInPicture
+                 controlsList="nodownload nofullscreen noremoteplayback"
+                 oncontextmenu="return false;"
+                 style="filter: contrast(1.06) saturate(1.08);"
+                 class="w-full h-full object-cover block pointer-events-none select-none">
+          </video>
 
-        <!-- 底部渐变融边 -->
-        <div class="absolute inset-x-0 bottom-0 h-20 sm:h-28 bg-gradient-to-t from-obsidian via-obsidian/50 to-transparent pointer-events-none"></div>
-
-        <!-- 左下角金属标牌 -->
-        <div class="absolute bottom-3 left-4 sm:bottom-5 sm:left-6 flex items-center gap-2 pointer-events-none">
-          <span class="w-2 h-2 rounded-full bg-emerald animate-ping"></span>
-          <span class="font-display font-bold text-[10px] sm:text-xs tracking-[0.2em] text-goldlight uppercase drop-shadow">
-            BNB SMART CHAIN • FLAP.SH
-          </span>
+          <!-- 底部微渐变与金属标牌 -->
+          <div class="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-obsidian/90 via-obsidian/30 to-transparent pointer-events-none"></div>
+          <div class="absolute bottom-2.5 left-3.5 sm:bottom-3.5 sm:left-4 flex items-center gap-2 pointer-events-none">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald animate-ping"></span>
+            <span class="font-display font-bold text-[10px] sm:text-xs tracking-[0.18em] text-goldlight uppercase drop-shadow">
+              BNB SMART CHAIN • FLAP.SH
+            </span>
+          </div>
         </div>
       </div>
     </div>
 
     <!-- 视频下方紧接主标题与核心交互区 -->
-    <div class="max-w-5xl mx-auto px-5 sm:px-6 lg:px-8 pt-6 pb-14 sm:pt-10 sm:pb-20 text-center">
-      <!-- 细线微光副标 -->
-      <div class="inline-flex items-center gap-3 mb-3">
+    <div class="max-w-4xl mx-auto px-5 sm:px-6 pt-6 sm:pt-8 text-center">
+      <div class="inline-flex items-center gap-3 mb-2.5">
         <span class="h-[1px] w-6 sm:w-10 bg-gradient-to-r from-transparent to-gold/70"></span>
         <span class="font-display font-bold text-[11px] sm:text-xs tracking-[0.22em] text-gold uppercase" data-i18n="hero_kicker">
           DUAL KINGS ECOSYSTEM
@@ -191,19 +185,17 @@
         <span class="h-[1px] w-6 sm:w-10 bg-gradient-to-l from-transparent to-gold/70"></span>
       </div>
 
-      <!-- 紧凑霸气主标题 -->
-      <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-tight mb-4">
+      <h1 class="text-3xl sm:text-5xl font-black tracking-tight leading-tight mb-3.5">
         <span class="text-white" data-i18n="hero_title_1">NAIZHILONG </span>
         <span class="text-gold-gradient font-display" data-i18n="hero_title_2">($GD)</span>
       </h1>
 
-      <!-- 简介文字 -->
-      <p class="text-slatebody text-sm sm:text-base lg:text-lg leading-relaxed max-w-2xl mx-auto mb-7 px-1" data-i18n="hero_desc">
+      <p class="text-slatebody text-sm sm:text-base leading-relaxed max-w-2xl mx-auto mb-6 px-1" data-i18n="hero_desc">
         Backed by <span class="text-white font-semibold">MILKFROG</span> consensus and powered by <span class="text-gold font-semibold">$GD</span>. A flat <span class="text-gold font-semibold">4%</span> buy & sell tax automatically sweeps MILKFROG on DEX and distributes <span class="text-gold font-semibold">24H</span> spot airdrops to holders.
       </p>
 
       <!-- 核心数据三联看板 -->
-      <div class="max-w-2xl mx-auto grid grid-cols-3 divide-x divide-white/10 rounded-2xl border border-white/10 bg-panel/90 py-4 px-2 mb-6 shadow-xl">
+      <div class="max-w-2xl mx-auto grid grid-cols-3 divide-x divide-white/10 rounded-2xl border border-white/10 bg-panel/90 py-3.5 px-2 mb-5 shadow-xl">
         <div>
           <div class="font-display font-black text-xl sm:text-2xl text-gold">4%</div>
           <div class="text-[11px] sm:text-xs text-slatebody mt-0.5" data-i18n="stat_tax">Buy & Sell Tax</div>
@@ -219,7 +211,7 @@
       </div>
 
       <!-- 即将发射合约状态条 -->
-      <div class="max-w-2xl mx-auto mb-7">
+      <div class="max-w-2xl mx-auto mb-6">
         <div class="rounded-2xl border border-gold/30 bg-panel/95 px-4 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-2.5">
           <div class="flex items-center gap-2.5">
             <span class="relative flex h-2.5 w-2.5 shrink-0">
@@ -244,7 +236,7 @@
         </div>
       </div>
 
-      <!-- 统一质感生态按钮矩阵 -->
+      <!-- 生态按钮矩阵 -->
       <div class="max-w-2xl mx-auto grid grid-cols-2 sm:flex sm:flex-wrap items-center justify-center gap-2.5">
         <a href="https://flap.sh" target="_blank" rel="noopener noreferrer"
            class="col-span-2 sm:col-span-1 px-6 py-3 rounded-xl bg-gold-foil text-black font-black text-sm text-center hover:opacity-95 transition whitespace-nowrap" data-i18n="btn_flap">
@@ -308,7 +300,6 @@
   <section id="origin" class="py-16 sm:py-24">
     <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-        
         <div class="lg:col-span-6 order-2 lg:order-1">
           <div class="hd-frame">
             <div class="hd-frame-inner">
@@ -350,7 +341,6 @@
             </div>
           </div>
         </div>
-
       </div>
     </div>
   </section>
@@ -359,7 +349,6 @@
   <section id="flywheel" class="py-16 sm:py-24 border-t border-white/5 bg-panel/40">
     <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-        
         <div class="lg:col-span-6 space-y-5">
           <div class="inline-block px-3 py-1 rounded-full text-[11px] font-display font-bold tracking-widest text-gold border border-gold/30 bg-gold/10 uppercase">
             PROTOCOL FLYWHEEL
@@ -397,7 +386,6 @@
             </div>
           </div>
         </div>
-
       </div>
     </div>
   </section>
@@ -559,8 +547,33 @@
     </div>
   </footer>
 
-  <!-- 默认英文 + 一键切换中文脚本 -->
+  <!-- 视频强制自动播放（适配微信/Safari/Chrome） + 双语切换脚本 -->
   <script>
+    (function() {
+      const video = document.getElementById('hero-video');
+      if (!video) return;
+
+      const forcePlay = () => {
+        video.muted = true;
+        const p = video.play();
+        if (p !== undefined) {
+          p.catch(() => {});
+        }
+      };
+
+      // 1. 页面加载立即尝试播放
+      forcePlay();
+      document.addEventListener('DOMContentLoaded', forcePlay);
+
+      // 2. 微信内置浏览器专用唤醒
+      document.addEventListener('WeixinJSBridgeReady', forcePlay, false);
+
+      // 3. 任意首次触碰屏幕立即唤醒
+      ['touchstart', 'click', 'scroll'].forEach(evt => {
+        window.addEventListener(evt, forcePlay, { once: true, passive: true });
+      });
+    })();
+
     const translations = {
       en: {
         nav_origin: "Origin",
